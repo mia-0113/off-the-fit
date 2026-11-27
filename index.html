@@ -641,6 +641,39 @@ footer{background:#090807;border-top:1px solid var(--line);padding:90px 0 40px}
   .ceo-in h3{font-size:34px}
   .ceo-in blockquote{font-size:15px;margin-top:20px}
 }
+
+/* BGM player */
+.bgm{position:fixed;left:24px;bottom:24px;z-index:350;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;background:rgba(13,12,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line-2);border-radius:40px;cursor:pointer;transition:all .5s var(--ease);-webkit-tap-highlight-color:transparent;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.bgm:hover{border-color:var(--gold)}
+.bgm .disc{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,#0d0c0b 0 4px,var(--gold-2) 5px 6px,#1c1916 7px 100%);border:1px solid var(--line-2);position:relative;animation:spin 6s linear infinite;animation-play-state:paused}
+.bgm .disc::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(214,186,140,.25)}
+.bgm.on .disc{animation-play-state:running}
+.bgm .meta{display:flex;flex-direction:column;line-height:1.3}
+.bgm .meta b{font-family:var(--sans);font-size:9px;letter-spacing:.3em;color:var(--gold);font-weight:500}
+.bgm .meta span{font-family:var(--serif);font-size:15px;letter-spacing:.08em;color:var(--cream)}
+.bgm .eq{display:flex;align-items:flex-end;gap:2px;height:14px;margin-left:4px}
+.bgm .eq i{width:2px;height:3px;background:var(--gold);transition:height .3s}
+.bgm.on .eq i{animation:eq 1s ease-in-out infinite}
+.bgm.on .eq i:nth-child(2){animation-delay:.2s}.bgm.on .eq i:nth-child(3){animation-delay:.4s}.bgm.on .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+.bgm .hint{position:absolute;left:0;bottom:calc(100% + 10px);white-space:nowrap;font-size:11px;color:var(--ink);background:var(--gold);padding:6px 12px;border-radius:20px;opacity:0;transform:translateY(6px);transition:all .5s var(--ease);pointer-events:none}
+.bgm.wait .hint{opacity:1;transform:none;animation:hintb 2.4s ease-in-out infinite}
+@keyframes hintb{50%{transform:translateY(-3px)}}
+@media(max-width:640px){.bgm{left:14px;bottom:14px;padding:8px 14px 8px 8px}.bgm .meta span{font-size:13px}}
+
+/* BGM compact override */
+.bgm{left:18px;bottom:18px;gap:0;padding:5px;border-radius:30px;background:rgba(13,12,11,.55);border:1px solid var(--line);box-shadow:none}
+.bgm .disc{width:26px;height:26px;background:radial-gradient(circle,#0d0c0b 0 3px,var(--gold-2) 4px 5px,#1c1916 6px 100%)}
+.bgm .disc::after{inset:4px}
+.bgm .meta{max-width:0;overflow:hidden;opacity:0;white-space:nowrap;transition:max-width .5s var(--ease),opacity .4s,margin .5s var(--ease)}
+.bgm .meta b{font-size:7.5px;letter-spacing:.25em}
+.bgm .meta span{font-size:12px}
+.bgm:hover .meta,.bgm:focus-visible .meta{max-width:120px;opacity:1;margin-left:10px}
+.bgm .eq{height:10px;margin:0 6px 0 7px}
+.bgm .eq i{width:1.5px}
+@keyframes eq{0%,100%{height:2px}50%{height:10px}}
+.bgm .hint{font-size:10px;padding:4px 10px;bottom:calc(100% + 8px)}
+@media(max-width:640px){.bgm{left:12px;bottom:12px;padding:4px}.bgm .meta span{font-size:12px}}
 /* modal */
 .modal{position:fixed;inset:0;z-index:400;background:rgba(9,8,7,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:4vw;opacity:0;visibility:hidden;transition:all .6s var(--ease)}
 .modal.on{opacity:1;visibility:visible}
@@ -1160,6 +1193,8 @@ footer{padding:70px 0 34px}
   </div>
 </footer>
 
+<audio id="bgmAudio" src="audio/one_more.mp3" loop preload="auto"></audio>
+<button class="bgm" id="bgm" aria-label="배경음악 재생/정지"><span class="hint">화면을 터치하면 음악이 재생돼요 ♪</span><span class="disc"></span><span class="meta"><b>NOW PLAYING</b><span>One More</span></span><span class="eq"><i></i><i></i><i></i><i></i></span></button>
 <div class="toast" id="toast"><i>✓</i><div><b>상담 신청이 접수되었습니다</b><small>담당 매니저가 곧 연락드릴게요.</small></div></div>
 <div class="lb" id="lb"><img alt=""></div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -1196,7 +1231,7 @@ const STAFF = [
   {grp:'desk', no:'08', name:'김준후', quote:'마감 10분 전입니다. 샤워는 천천히 하셔도 돼요.', en:'KIM JUN-HU', img:'img/st_kim_f.jpg', img2:'img/st_kim2_f.jpg', role:'데스크 매니저', roleEn:'DESK MANAGER',
    tags:['출입 · 회원 관리','커뮤니티 앱 관리','야간 데스크'], info:{'담당':'회원 응대 · 앱 신고 처리','근무':'15:00 – 24:00','위치':'1F 리셉션'},
    career:['스포츠경영 전공','오프 더 핏 1년 차']},
-  {grp:'desk', no:'09', name:'백청결', quote:'', en:'BAEK CHEONG-GYEOL', img:'img/st_baek.jpg', role:'환경관리 매니저', roleEn:'FACILITY CARE MANAGER',
+  {grp:'desk', no:'09', name:'백청결', quote:'특별청소? 리셉션에서 예약하세요.', en:'BAEK CHEONG-GYEOL', img:'img/st_baek2.jpg', role:'환경관리 매니저', roleEn:'FACILITY CARE MANAGER',
    tags:['전 층 청소','위생 관리','단독 근무'], info:{'프로필':'30세 · 남 · 190cm · 86kg','외형':'탈색 금발 장발 · 갈색 눈 · 검은 피어싱','담당':'전 층 청소 · 샤워실 · 탈의실 · 풀사이드 위생 관리','근무 방식':'헤드폰 착용 · 단독 근무','위치':'전 층 순회'},
    career:['오프 더 핏 환경관리 담당']},
 ];
@@ -1364,6 +1399,17 @@ const ST = {open:['','OPEN'], wait:['wait','WAITLIST'], full:['full','FULL']};
   const hb=$('.hero-bg');
   addEventListener('scroll',()=>{if(scrollY<innerHeight)hb.style.translate=`0 ${scrollY*.3}px`},{passive:true});
 
+
+  /* ── BGM autoplay ── */
+  const au=$('#bgmAudio'),bgm=$('#bgm');let userPaused=false;
+  au.volume=.55;
+  const sync=()=>{bgm.classList.toggle('on',!au.paused);if(!au.paused)bgm.classList.remove('wait')};
+  au.addEventListener('play',sync);au.addEventListener('pause',sync);
+  const tryPlay=()=>{const p=au.play();if(p&&p.catch)p.catch(()=>bgm.classList.add('wait'))};
+  const unlock=e=>{if(userPaused||!au.paused||(e&&e.target.closest&&e.target.closest('#bgm')))return;tryPlay()};
+  ['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
+  bgm.addEventListener('click',()=>{if(au.paused){userPaused=false;tryPlay()}else{userPaused=true;au.pause()}});
+  tryPlay();
   go(); watch();
   addEventListener('hashchange',()=>setTimeout(watch,30));
 })();
