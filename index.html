@@ -605,6 +605,42 @@ footer{background:#090807;border-top:1px solid var(--line);padding:90px 0 40px}
 .staff-grid{align-items:stretch}.scard{display:flex;flex-direction:column}.scard-in{flex:1;display:flex;flex-direction:column}.scard .view{margin-top:auto}.scard .tags{margin-bottom:18px}
 @media(max-width:1180px){.grp[data-g=trainer] .staff-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.grp[data-g=trainer] .staff-grid{grid-template-columns:1fr}.nbody{padding:48px 24px 30px}.ntop em{margin-right:40px}}
+
+/* staff photos + equal widths */
+.staff-grid,.grp[data-g=trainer] .staff-grid{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+.grp[data-g=trainer] .staff-grid{--cols:5}
+.scard{min-width:0}
+.mono.photo{background:#0f0e0d}
+.mono.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:saturate(.92) contrast(1.02);transition:transform 1.4s var(--ease),filter .8s}
+.mono.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.45) 0%,transparent 28%,transparent 62%,rgba(21,19,17,.95) 100%);pointer-events:none}
+.mono.photo .no,.mono.photo .st{z-index:2}
+.mono.photo .st{background:rgba(13,12,11,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mono.photo .no{color:var(--gold-hi);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.scard:hover .mono.photo img{transform:scale(1.06)}
+.ceo .mono.photo img{object-position:center 30%}
+.ceo .mono.photo::after{background:linear-gradient(90deg,transparent 60%,rgba(19,17,16,.85))}
+.mbox .mono.photo::after{background:linear-gradient(180deg,transparent 60%,rgba(21,19,17,.6))}
+@media(max-width:1180px){.staff-grid,.grp[data-g=trainer] .staff-grid{--cols:2}}
+@media(max-width:640px){.staff-grid,.grp[data-g=trainer] .staff-grid{--cols:1}}
+
+.mono.photo img.bg{display:none}
+
+/* CEO card stacked: photo as full background behind name */
+@media(max-width:1180px){
+  .staff-sec .ceo{display:block;position:relative;aspect-ratio:1/1;max-height:none}
+  .staff-sec .ceo .mono.photo{position:absolute;inset:0;min-height:0;border:0;aspect-ratio:auto}
+  .ceo .mono.photo img.main{object-position:center 18%}
+  .ceo .mono.photo::after{background:linear-gradient(180deg,rgba(13,12,11,.35) 0%,transparent 22%,transparent 42%,rgba(13,12,11,.82) 70%,rgba(13,12,11,.97) 100%)}
+  .ceo-in{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:40px 34px 38px}
+  .ceo-in h3{text-shadow:0 2px 16px rgba(0,0,0,.6)}
+  .ceo::after{z-index:2;font-size:110px;bottom:-20px}
+}
+@media(max-width:640px){
+  .staff-sec .ceo{aspect-ratio:3/4.4}
+  .ceo-in{padding:30px 24px 28px}
+  .ceo-in h3{font-size:34px}
+  .ceo-in blockquote{font-size:15px;margin-top:20px}
+}
 /* modal */
 .modal{position:fixed;inset:0;z-index:400;background:rgba(9,8,7,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:4vw;opacity:0;visibility:hidden;transition:all .6s var(--ease)}
 .modal.on{opacity:1;visibility:visible}
@@ -617,6 +653,8 @@ footer{background:#090807;border-top:1px solid var(--line);padding:90px 0 40px}
 .mbody{padding:48px 46px}
 .mbody .role{font-family:var(--sans);font-size:10px;letter-spacing:.32em;color:var(--gold)}
 .mbody h3{font-family:var(--serif-kr);font-weight:400;font-size:36px;margin:10px 0 2px;letter-spacing:.05em}
+.mbody .en+.mrows{margin-top:26px}
+.ceo-in .en{display:block;margin-bottom:4px}
 .mbody .en{font-family:var(--serif);font-size:15px;letter-spacing:.25em;color:var(--mute)}
 .mbody blockquote{font-family:var(--serif-kr);font-weight:300;font-size:16px;line-height:1.85;color:var(--gold-hi);margin:24px 0;padding-left:18px;border-left:1px solid var(--gold)}
 .mrows{border-top:1px solid var(--line)}
@@ -1129,48 +1167,38 @@ footer{padding:70px 0 34px}
 <script>
 /* ════════ 직원 명단 데이터 — 여기만 고치면 직원 페이지 전체가 바뀜 ════════ */
 const STAFF = [
-  {grp:'ceo', no:'00', name:'강태헌', en:'KANG TAE-HEON', role:'대표', roleEn:'FOUNDER & CEO',
-   quote:'운동 앞에서는 모두에게 같은 기준을, 운동 밖에서는 모두에게 같은 거리를.',
+  {grp:'ceo', no:'00', name:'차재헌', quote:'운동 앞에서는 모두에게 같은 기준을, 운동 밖에서는 모두에게 같은 거리를.', en:'CHA JAE-HEON', img:'img/st_ceo.jpg', role:'대표', roleEn:'FOUNDER & CEO',
    tags:['센터 총괄','입회 최종 상담'], info:{'담당':'센터 운영 총괄 · 트레이너 실적 관리','근무':'평일 10:00 – 19:00','위치':'1F 상담실'},
    career:['전 국가대표 상비군 컨디셔닝 코치','강남권 프리미엄 피트니스 3개 지점 총괄 매니저','2024 오프 더 핏 설립']},
 
-  {grp:'trainer', no:'01', name:'차시율', en:'CHA SI-YUL', role:'2층 수석 PT 트레이너', roleEn:'HEAD PT TRAINER · 2F', status:'wait',
-   quote:'세트 끝날 때까지 숫자는 제가 셉니다. 회원님은 버티기만 하세요.',
+  {grp:'trainer', no:'01', name:'차시율', quote:'힘 빼라니까 왜 자꾸 꽉 조여요. 그렇게 하면 더 힘들어요.', en:'CHA SI-YUL', img:'img/st_cha.jpg', role:'2층 수석 PT 트레이너', roleEn:'HEAD PT TRAINER · 2F', status:'wait',
    tags:['수석 트레이너','근력 강화','고강도 PT'], info:{'프로필':'32세 · 188cm','주 공간':'2F 메인 트레이닝 존','직책':'2층 수석 PT 트레이너','PT 상태':'대기 접수 중'},
    career:['오프 더 핏 2층 메인 트레이닝 존 수석','2층 PT 프로그램 총괄']},
-  {grp:'trainer', no:'02', name:'연서휘', en:'YEON SEO-HWI', role:'리커버리 · 컨디셔닝 트레이너', roleEn:'RECOVERY & CONDITIONING', status:'open',
-   quote:'운동은 여기서 하시고, 풀어드리는 건 제 몫이에요.',
-   tags:['리커버리','컨디셔닝','바디케어'], info:{'프로필':'32세 · 남','주 공간':'3F 스트레칭룸 · PT ROOM','경력':'입사 3년 차 · 업계 8년 차','겸업':'한남동 프라이빗 샵 AFTER 운영','PT 상태':'신규 지명 가능'},
-   career:['오프 더 핏 리커버리 · 컨디셔닝 전문 PT (입사 3년 차)','업계 경력 8년','한남동 프라이빗 샵 AFTER 대표 · 5년 차','AFTER 서휘 시간대 1인 프라이빗 운영','대표 승인 하 겸업']},
-  {grp:'trainer', no:'03', name:'우이현', en:'WOO I-HYEON', role:'수영 PT 강사', roleEn:'SWIM PT INSTRUCTOR', status:'open', swim:true,
-   quote:'물 안에서는 제 말만 들으세요. 그게 제일 안전하니까.',
-   tags:['수영 PT','1:1 레슨','소규모 레슨'], info:{'프로필':'30세','주 공간':'B1 수영 강습 구역','근무':'레슨 지정 시간대','레슨 상태':'신청 가능'},
-   career:['오프 더 핏 수영 PT 강사','전직 수상 구조원']},
-  {grp:'trainer', no:'04', name:'한지오', en:'HAN JI-O', role:'트레이너', roleEn:'TRAINER', status:'open',
-   quote:'오늘 못 하면 내일 하면 돼요. 대신 내일은 진짜 해요.',
+  {grp:'trainer', no:'02', name:'연서휘', quote:'거봐요. 힘 빼니까 훨씬 잘 벌리잖아요.', en:'YEON SEO-HWI', img:'img/st_yeon.jpg', role:'교정 · 재활 전문 트레이너', roleEn:'CORRECTION & REHAB', status:'open',
+   tags:['교정 · 재활','부상 관리','별명 약손'], info:{'프로필':'30세 · 남 · 183cm','별명':'약손','외형':'흑발 투블럭 · 나른하게 처진 회갈색 눈 · 마디 굵은 큰 손','스타일':'느긋 · 능청 · 존댓말','주 공간':'3F 스트레칭룸 · PT ROOM','경력':'입사 3년 차 · 업계 8년 차','겸업':'한남동 프라이빗 마사지 샵 AFTER 운영','겸업 조건':'오프 더 핏 회원 대상 유료 영업 금지','PT 상태':'신규 지명 가능'},
+   career:['오프 더 핏 교정 · 재활 전문 PT (입사 3년 차)','업계 경력 8년','해부학 지식 기반 교정 · 재활 프로그램','부상 · 위험 신호에 누구보다 예민한 트레이너','한남동 프라이빗 마사지 샵 AFTER 대표 · 5년 차','대표 승인 하 겸업 (회원 유료 영업 금지 조건)']},
+  {grp:'trainer', no:'03', name:'우이현', quote:'회원님, 제가 수영 가르치다가 다른 것까지 가르쳐 드리고 싶어지는데.', en:'WOO I-HYEON', img:'img/st_woo.jpg', role:'수영 PT 강사', roleEn:'SWIM PT INSTRUCTOR', status:'open', swim:true,
+   tags:['자유형 · 접영','수상 구조','1:1 · 소규모'], info:{'프로필':'30세 · 185cm','외형':'실버 라벤더 울프컷 · 검은 눈 · 탄탄한 수영 선수 체격','주 종목':'자유형 · 접영','스타일':'능글맞고 사교적 · 레슨과 안전에는 철저','버릇':'수경 손가락으로 돌리기 · 젖은 앞머리 쓸어 넘기기','주 공간':'B1 수영 강습 구역','근무':'레슨 지정 시간대','레슨 상태':'신청 가능'},
+   career:['오프 더 핏 수영 PT 강사','전직 수상 구조원 · 구조 경험 풍부','1:1 · 소규모 수영 레슨 담당']},
+  {grp:'trainer', no:'04', name:'한지오', quote:'오늘 못 하면 내일 하면 돼요. 대신 내일은 진짜 해요.', en:'HAN JI-O', img:'img/st_han.jpg', role:'트레이너', roleEn:'TRAINER', status:'open',
    tags:['다이어트','식단 관리','입문자'], info:{'주 공간':'2F 트레이닝 존','근무':'14:00 – 23:00','PT 상태':'신규 지명 가능'},
    career:['스포츠영양 코치 자격','생활스포츠지도사 2급','PT 경력 5년']},
-  {grp:'trainer', no:'05', name:'류건', en:'RYU GEON', role:'트레이너', roleEn:'TRAINER', status:'wait',
-   quote:'퇴근하고 오셨죠. 딱 한 시간만 저 믿으세요.',
+  {grp:'trainer', no:'05', name:'류건', quote:'퇴근하고 오셨죠. 딱 한 시간만 저 믿으세요.', en:'RYU GEON', img:'img/st_ryu.jpg', role:'트레이너', roleEn:'TRAINER', status:'wait',
    tags:['직장인 루틴','체력 향상','소규모 클래스'], info:{'주 공간':'3F PT ROOM 3','근무':'16:00 – 24:00','PT 상태':'대기 접수 중'},
    career:['생활스포츠지도사 2급','기능성 트레이닝 코치','PT 경력 4년']},
 
-  {grp:'desk', no:'06', name:'문서영', en:'MOON SEO-YOUNG', role:'운영실장', roleEn:'OPERATIONS MANAGER',
-   quote:'PT룸 예약 겹치면 저한테 오세요. 조율은 제가 합니다.',
+  {grp:'desk', no:'06', name:'문서영', quote:'PT룸 예약 겹치면 저한테 오세요. 조율은 제가 합니다.', en:'MOON SEO-YOUNG', img:'img/st_moon_f.jpg', role:'운영실장', roleEn:'OPERATIONS MANAGER',
    tags:['운영 관리','PT룸 예약 조율','정기 회식 담당'], info:{'담당':'운영 전반 · 일정 · 예약 관리','근무':'평일 11:00 – 20:00','위치':'1F 데스크 후면'},
    career:['호텔 피트니스 운영 매니저','오프 더 핏 오픈 멤버']},
-  {grp:'desk', no:'07', name:'이나은', en:'LEE NA-EUN', role:'데스크 매니저', roleEn:'DESK MANAGER',
-   quote:'오늘도 수고하셨어요. 셰이크 한 잔 하고 가세요.',
+  {grp:'desk', no:'07', name:'이나은', quote:'오늘도 수고하셨어요. 셰이크 한 잔 하고 가세요.', en:'LEE NA-EUN', img:'img/st_lee_f.jpg', role:'데스크 매니저', roleEn:'DESK MANAGER',
    tags:['출입 · 회원 관리','단백질 바','오전 데스크'], info:{'담당':'회원 응대 · 입회 1차 상담','근무':'06:00 – 15:00','위치':'1F 리셉션'},
    career:['서비스 경영 전공','오프 더 핏 2년 차']},
-  {grp:'desk', no:'08', name:'김준후', en:'KIM JUN-HU', role:'데스크 매니저', roleEn:'DESK MANAGER',
-   quote:'마감 10분 전입니다. 샤워는 천천히 하셔도 돼요.',
+  {grp:'desk', no:'08', name:'김준후', quote:'마감 10분 전입니다. 샤워는 천천히 하셔도 돼요.', en:'KIM JUN-HU', img:'img/st_kim_f.jpg', img2:'img/st_kim2_f.jpg', role:'데스크 매니저', roleEn:'DESK MANAGER',
    tags:['출입 · 회원 관리','커뮤니티 앱 관리','야간 데스크'], info:{'담당':'회원 응대 · 앱 신고 처리','근무':'15:00 – 24:00','위치':'1F 리셉션'},
    career:['스포츠경영 전공','오프 더 핏 1년 차']},
-  {grp:'desk', no:'09', name:'이름 미정', en:'NAME TBD', mark:'?', role:'환경관리 매니저', roleEn:'FACILITY CARE MANAGER',
-   quote:'수건은 세탁함에, 비밀은 각자 마음에.',
-   tags:['시설 환경 관리','샤워 · 탈의실','수영장 위생'], info:{'담당':'전 층 위생 · 샤워실 · 탈의실 · 풀사이드 환경 관리','근무':'06:00 – 14:00','위치':'전 층 순회'},
-   career:['호텔 하우스키핑 15년','오프 더 핏 오픈 멤버']},
+  {grp:'desk', no:'09', name:'백청결', quote:'', en:'BAEK CHEONG-GYEOL', img:'img/st_baek.jpg', role:'환경관리 매니저', roleEn:'FACILITY CARE MANAGER',
+   tags:['전 층 청소','위생 관리','단독 근무'], info:{'프로필':'30세 · 남 · 190cm · 86kg','외형':'탈색 금발 장발 · 갈색 눈 · 검은 피어싱','담당':'전 층 청소 · 샤워실 · 탈의실 · 풀사이드 위생 관리','근무 방식':'헤드폰 착용 · 단독 근무','위치':'전 층 순회'},
+   career:['오프 더 핏 환경관리 담당']},
 ];
 const GROUPS = [
   {id:'all', label:'전체'},
@@ -1247,7 +1275,7 @@ const ST = {open:['','OPEN'], wait:['wait','WAITLIST'], full:['full','FULL']};
   }));
 
   /* ── staff roster ── */
-  const mono=(s,big)=>`<div class="mono"><span class="no">NO. ${s.no}</span>${s.status?`<span class="st ${ST[s.status][0]}">${ST[s.status][1]}</span>`:''}<i class="ring"></i><b>${s.mark||s.name[0]}</b></div>`;
+  const mono=(s,big)=>`<div class="mono${s.img?' photo':''}">${s.img?`${s.grp==='ceo'?`<img class="bg" src="${s.img}" alt="" aria-hidden="true">`:''}<img class="main" src="${s.img}" alt="${s.name}" loading="lazy">`:''}<span class="no">NO. ${s.no}</span>${s.status?`<span class="st ${ST[s.status][0]}">${ST[s.status][1]}</span>`:''}${s.img?'':`<i class="ring"></i><b>${s.mark||s.name[0]}</b>`}</div>`;
   const roster=$('#roster'), filters=$('#filters');
   filters.innerHTML=GROUPS.map((g,i)=>`<button data-g="${g.id}" class="${i?'':'on'}">${g.label}<em>${g.id==='all'?STAFF.length:STAFF.filter(s=>s.grp===g.id).length}</em></button>`).join('');
   let html='';
@@ -1256,7 +1284,7 @@ const ST = {open:['','OPEN'], wait:['wait','WAITLIST'], full:['full','FULL']};
     html+=`<div class="grp" data-g="${g.id}">`;
     if(g.id==='ceo'){
       const s=list[0];
-      html+=`<div class="ceo reveal" data-i="${STAFF.indexOf(s)}">${mono(s)}<div class="ceo-in"><span class="role">${s.roleEn} · ${s.role}</span><h3>${s.name}</h3><span class="en">${s.en}</span><blockquote>${s.quote}</blockquote></div></div>`;
+      html+=`<div class="ceo reveal" data-i="${STAFF.indexOf(s)}">${mono(s)}<div class="ceo-in"><span class="role">${s.roleEn} · ${s.role}</span><h3>${s.name}</h3><span class="en">${s.en}</span>${s.quote?`<blockquote>${s.quote}</blockquote>`:''}</div></div>`;
     }else{
       html+=`<div class="grp-h">${g.en}<small>${g.label} · ${list.length}명</small></div><div class="staff-grid">`;
       list.forEach((s,k)=>{html+=`<div class="scard reveal d${k%4}" data-i="${STAFF.indexOf(s)}">${mono(s)}<div class="scard-in"><span class="role">${s.roleEn}</span><h4>${s.name}</h4><span class="en">${s.en}</span><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="view"><span>VIEW PROFILE</span><b>→</b></div></div></div>`});
@@ -1275,7 +1303,7 @@ const ST = {open:['','OPEN'], wait:['wait','WAITLIST'], full:['full','FULL']};
   const openProfile=i=>{
     const s=STAFF[i], canPick=(s.grp==='trainer');
     const btn=canPick?(s.status==='full'?`<span class="mbtn dis">현재 정원 마감</span>`:`<a class="mbtn" href="#contact" data-pick="${i}">${s.swim?'이 강사에게 레슨 상담 신청':'이 트레이너로 상담 신청'} →</a>`):'';
-    mbox.innerHTML=`<button class="mclose" aria-label="닫기">✕</button>${mono(s)}<div class="mbody"><span class="role">${s.roleEn} · ${s.role}</span><h3>${s.name}</h3><span class="en">${s.en}</span><blockquote>${s.quote}</blockquote><div class="mrows">${Object.entries(s.info).map(([k,v])=>`<div class="mrow"><span>${k}</span><div>${v}</div></div>`).join('')}<div class="mrow"><span>전문 분야</span><div class="tags" style="margin:0">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div></div><div class="mrow"><span>이력</span><ul>${s.career.map(c=>`<li>${c}</li>`).join('')}</ul></div></div>${btn}</div>`;
+    mbox.innerHTML=`<button class="mclose" aria-label="닫기">✕</button>${mono(s.img2?{...s,img:s.img2}:s)}<div class="mbody"><span class="role">${s.roleEn} · ${s.role}</span><h3>${s.name}</h3><span class="en">${s.en}</span>${s.quote?`<blockquote>${s.quote}</blockquote>`:''}<div class="mrows">${Object.entries(s.info).map(([k,v])=>`<div class="mrow"><span>${k}</span><div>${v}</div></div>`).join('')}<div class="mrow"><span>전문 분야</span><div class="tags" style="margin:0">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div></div><div class="mrow"><span>이력</span><ul>${s.career.map(c=>`<li>${c}</li>`).join('')}</ul></div></div>${btn}</div>`;
     mbox.classList.remove('notice-box');
     modal.classList.add('on');
     $('.mclose',mbox).onclick=()=>modal.classList.remove('on');
